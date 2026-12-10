@@ -39,6 +39,12 @@ body {
   gap: 16px;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .eyebrow {
   margin: 0 0 4px;
   color: #818cf8;
@@ -156,7 +162,29 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
+}
+
+@media (min-width: 981px) {
+  .panel-diagnostics,
+  .panel-assistant {
+    height: clamp(560px, 74vh, 840px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .panel-diagnostics {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .panel-assistant #agent-app {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }
 
 @media (max-width: 980px) {
