@@ -630,7 +630,7 @@ describe("PeerPatch Diagnostic Engine", () => {
       );
       assert.ok(seenCalls.some((c) => c.url === `${baseUrl}/bridge/action-bridge`));
       const bridgeEv = report.evidence.find((e) => e.step === "Verify action bridge");
-      assert.match(bridgeEv?.detail || "", /canonical URL/);
+      assert.match(bridgeEv?.detail || "", /extensionless URL.*reachable/i);
     } finally {
       globalThis.fetch = origGlobalFetch;
     }

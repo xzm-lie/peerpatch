@@ -31,25 +31,29 @@ PeerPatch focuses on a strict, verifiable closed loop for Open Agentic Web devel
 ## Running Locally
 
 1. Clone this repository and place the pinned reference runtime in `ref-agentic-web/` (or use the self-contained `site-caller/runtime/` and `site-peer/runtime/` already included).
-2. Serve both sites on **two separate loopback origins** (PowerShell / Node):
+2. Switch `site-caller` to the local loopback peer before starting local servers (`main` defaults to the deployed HTTPS peer at `https://peerpatch-peer.pages.dev/camp_gear_helper`; this step requires the pinned `ref-agentic-web/` checkout to rebuild caller discovery artifacts):
+   ```powershell
+   node tools/configure-origins.mjs --local
+   ```
+3. Serve both sites on **two separate loopback origins** (PowerShell / Node):
    ```powershell
    node ref-agentic-web/skills/agentify-website/scripts/serve_site.mjs site-peer --host 127.0.0.1 --port 8091 --open-as 127.0.0.1
    node ref-agentic-web/skills/agentify-website/scripts/serve_site.mjs site-caller --host localhost --port 8090 --open-as localhost
    ```
-3. Optional: switch `site-peer` between reproducible fault scenarios:
+4. Optional: switch `site-peer` between reproducible fault scenarios:
    ```powershell
    node tools/set-peer-fault.mjs fault1   # manifest_name_mismatch
    node tools/set-peer-fault.mjs fault2   # missing_network_file
    node tools/set-peer-fault.mjs fault3   # broken_internal_ref
    node tools/set-peer-fault.mjs healthy  # reset to healthy baseline
    ```
-4. Open `http://localhost:8090` in your browser.
+5. Open `http://localhost:8090` in your browser. (Switch back with `node tools/configure-origins.mjs --peer-origin https://peerpatch-peer.pages.dev` before pushing caller updates.)
 
 ---
 
 ## Verification & Automated Tests
 
-Run the zero-dependency Node test suite (26 regression tests covering all fault classes, recovery cycles, per-hop redirect authorization, schema validation, canary redaction, and `git apply --check`):
+Run the zero-dependency Node test suite (28 regression tests covering all fault classes, recovery cycles, per-hop redirect authorization, opaque-redirect fail-closed & extensionless `.html` bridge checks, schema validation, canary redaction, and `git apply --check`):
 
 ```powershell
 node --test tests/diagnostic-engine.test.mjs

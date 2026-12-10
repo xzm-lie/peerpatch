@@ -656,6 +656,7 @@ export class PeerDiagnosticEngine {
       let requestCount = 0;
       const guardedFetch = async (initialUrl, { maxBytes }) => {
         let currentUrl = initialUrl;
+        let resolutionMode = "direct";
         for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop++) {
           if (requestCount >= MAX_REQUESTS_PER_RUN) {
             throw new Error(`Exceeded maximum ${MAX_REQUESTS_PER_RUN} requests for a single diagnostic run.`);
@@ -697,7 +698,7 @@ export class PeerDiagnosticEngine {
                   && parsedCurrent.pathname.length > 5
                 ) {
                   parsedCurrent.pathname = parsedCurrent.pathname.slice(0, -5);
-                  return { redirectTo: parsedCurrent.href };
+                  return { redirectTo: parsedCurrent.href, mode: "extensionless_fallback" };
                 }
                 throw new DiagnosticPolicyError(
                   "derived_url_blocked",
@@ -731,6 +732,7 @@ export class PeerDiagnosticEngine {
                     redactUrlForReport(loc),
                   );
                 }
+                let hopMode = "same_origin_redirect";
                 if (hopPolicy.origin !== currentOrigin) {
                   const approved = await this.authorizeOutbound({
                     initiator,
@@ -749,17 +751,21 @@ export class PeerDiagnosticEngine {
                     );
                   }
                   consentStatus = "allowed";
+                  hopMode = "cross_origin_redirect";
                 }
-                return { redirectTo: hopPolicy.href };
+                return { redirectTo: hopPolicy.href, mode: hopMode };
               }
 
               const text = resp.ok ? await readResponseTextWithLimit(resp, maxBytes) : "";
-              return { resp, text, finalUrl: currentUrl };
+              return { resp, text, finalUrl: currentUrl, resolutionMode };
             };
 
             const outcome = await Promise.race([runFetchAndRead(), timeoutPromise]);
             if (outcome.redirectTo) {
               currentUrl = outcome.redirectTo;
+              if (resolutionMode !== "cross_origin_redirect") {
+                resolutionMode = outcome.mode || resolutionMode;
+              }
               continue;
             }
             return outcome;
@@ -1569,9 +1575,15 @@ export class PeerDiagnosticEngine {
           });
           if (bRes.resp.ok) {
             bridgeOk = true;
-            bridgeDetail = bRes.finalUrl && bRes.finalUrl !== bridgePolicy.href
-              ? `HTTP ${bRes.resp.status} (via same-origin canonical URL ${bRes.finalUrl}); action bridge page reachable (postMessage handshake runs on partner call).`
-              : `HTTP ${bRes.resp.status} action bridge page reachable (postMessage handshake runs on partner call).`;
+            if (bRes.resolutionMode === "extensionless_fallback") {
+              bridgeDetail = `HTTP ${bRes.resp.status} (opaque redirect on declared .html URL; extensionless URL ${bRes.finalUrl} reachable; postMessage handshake runs on partner call).`;
+            } else if (bRes.resolutionMode === "cross_origin_redirect") {
+              bridgeDetail = `HTTP ${bRes.resp.status} (via authorized cross-origin redirect to ${bRes.finalUrl}); action bridge page reachable (postMessage handshake runs on partner call).`;
+            } else if (bRes.finalUrl && bRes.finalUrl !== bridgePolicy.href) {
+              bridgeDetail = `HTTP ${bRes.resp.status} (via same-origin redirect to ${bRes.finalUrl}); action bridge page reachable (postMessage handshake runs on partner call).`;
+            } else {
+              bridgeDetail = `HTTP ${bRes.resp.status} action bridge page reachable (postMessage handshake runs on partner call).`;
+            }
           } else {
             bridgeDetail = `Action bridge returned HTTP ${bRes.resp.status}.`;
           }
