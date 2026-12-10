@@ -1,0 +1,14 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/peerpatch.network.json
+  Access-Control-Allow-Origin: *
+/peerpatch.hocon
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/bridge/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "peerpatch"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

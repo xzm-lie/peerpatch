@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "camp_gear_helper",
+      "front_man": "gear_specialist",
+      "aliases": [
+        "camp_gear_helper",
+        "gear_specialist"
+      ],
+      "url": "camp_gear_helper"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

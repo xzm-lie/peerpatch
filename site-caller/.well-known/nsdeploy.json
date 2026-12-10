@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "peerpatch",
+      "front_man": "peerpatch_coordinator",
+      "aliases": [
+        "peerpatch",
+        "peerpatch_coordinator"
+      ],
+      "url": "peerpatch"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

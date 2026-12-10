@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "peerpatch",
+  "front_man": "peerpatch_coordinator",
+  "available": false,
+  "reason": "This is a static bundle; all probing and peer execution runs locally in the visitor's browser."
+}

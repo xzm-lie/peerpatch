@@ -1,0 +1,79 @@
+{
+  "brand": "PeerPatch Workbench",
+  "networks": [
+    {
+      "name": "peerpatch",
+      "front_man": "peerpatch_coordinator",
+      "hocon": "./peerpatch.network.json",
+      "description": "Diagnose why a peer Agentic Website fails to connect, generate a concrete JSON patch, and verify recovery in the browser.",
+      "tags": [
+        "agentified-website",
+        "developer-tools",
+        "diagnostics"
+      ],
+      "sample_queries": [
+        "Diagnose http://127.0.0.1:8091/camp_gear_helper and explain what to fix.",
+        "Ask Camp Gear Helper what lightweight camp gear is available under $25/day.",
+        "Show the latest diagnostic evidence and patch summary."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8091"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local diagnostic actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "peerpatch",
+    "front_man": "peerpatch_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; all probing and peer execution runs locally in the visitor's browser."
+  },
+  "theme": {
+    "primary": "#4f46e5"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "peerpatch",
+        "front_man": "peerpatch_coordinator",
+        "aliases": [
+          "peerpatch",
+          "peerpatch_coordinator"
+        ],
+        "url": "peerpatch"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "probe_peer",
+      "get_diagnostic_report"
+    ]
+  }
+}

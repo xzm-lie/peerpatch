@@ -1,0 +1,75 @@
+{
+  "brand": "Camp Gear Helper",
+  "networks": [
+    {
+      "name": "camp_gear_v1",
+      "front_man": "gear_specialist",
+      "hocon": "./camp_gear_helper.network.json",
+      "description": "Ask about outdoor camp gear rentals, weights, weather ratings, and daily pricing.",
+      "tags": [
+        "agentified-website",
+        "peer-fixture"
+      ],
+      "sample_queries": [
+        "What camp gear do you rent and what does each item cost per day?",
+        "Recommend a lightweight shelter and lighting setup under $25/day.",
+        "Where and when can I pick up gear?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Standalone controllable peer site for PeerPatch diagnostics and cross-site calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "camp_gear_helper",
+    "front_man": "gear_specialist",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "camp_gear_helper",
+        "front_man": "gear_specialist",
+        "aliases": [
+          "camp_gear_helper",
+          "gear_specialist"
+        ],
+        "url": "camp_gear_helper"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_gear_catalog"
+    ]
+  }
+}
