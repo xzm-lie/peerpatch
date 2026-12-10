@@ -12,7 +12,7 @@
         "diagnostics"
       ],
       "sample_queries": [
-        "Diagnose http://127.0.0.1:8091/camp_gear_helper and explain what to fix.",
+        "Diagnose https://peerpatch-peer.pages.dev/camp_gear_helper and explain what to fix.",
         "Ask Camp Gear Helper what lightweight camp gear is available under $25/day.",
         "Show the latest diagnostic evidence and patch summary."
       ]
@@ -24,7 +24,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8091"
+    "https://peerpatch-peer.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

@@ -3,7 +3,7 @@
     "metadata": {
         "description": "Diagnose cross-site peer failures, generate exact JSON patches, and retest recovery in the browser.",
         "sample_queries": [
-            "Diagnose http://127.0.0.1:8091/camp_gear_helper and explain what to fix.",
+            "Diagnose https://peerpatch-peer.pages.dev/camp_gear_helper and explain what to fix.",
             "Ask Camp Gear Helper what lightweight camp gear is available under $25/day.",
             "Show the latest diagnostic evidence and patch summary."
         ]
@@ -20,7 +20,7 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8091/camp_gear_helper": "Camp Gear Helper"
+        "https://peerpatch-peer.pages.dev/camp_gear_helper": "Camp Gear Helper"
     },
 
     "commondefs": {
@@ -75,14 +75,14 @@ You are the coordinator on the {site_name} website. Help developers diagnose why
 How to work:
 - When the visitor asks to diagnose, probe, or retest a peer URL, call website_probe_peer with that URL (defaulting to the current target URL if not repeated).
 - When website_probe_peer reports a failure ("broken"), hand the diagnostic JSON to patch_advisor so patch_advisor produces the concise root cause, owner, exact patch instructions, and verification step.
-- When the visitor asks to run the peer task (or verify recovery after patching) against Camp Gear Helper, call website_probe_peer first if peer status has not yet been confirmed healthy, and then call camp_gear_helper (http://127.0.0.1:8091/camp_gear_helper) with a concise request under 140 characters. If website_probe_peer shows the peer is broken, report the blocker and patch instead of guessing the peer's answer.
+- When the visitor asks to run the peer task (or verify recovery after patching) against Camp Gear Helper, call website_probe_peer first if peer status has not yet been confirmed healthy, and then call camp_gear_helper (https://peerpatch-peer.pages.dev/camp_gear_helper) with a concise request under 140 characters. If website_probe_peer shows the peer is broken, report the blocker and patch instead of guessing the peer's answer.
 - When asked for the latest status or summary, call website_get_diagnostic_report.
 {partner_rules}
 {cruse_rules}
 """,
             "tools": [
                 "patch_advisor",
-                "http://127.0.0.1:8091/camp_gear_helper"
+                "https://peerpatch-peer.pages.dev/camp_gear_helper"
             ]
         },
         {

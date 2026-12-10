@@ -12,7 +12,7 @@ class SiteActions {
         properties: {
           peer_url: {
             type: "string",
-            description: "Full http(s) peer network URL to probe, e.g. http://127.0.0.1:8091/camp_gear_helper.",
+            description: "Full http(s) peer network URL to probe, e.g. https://peerpatch-peer.pages.dev/camp_gear_helper.",
           },
         },
       },

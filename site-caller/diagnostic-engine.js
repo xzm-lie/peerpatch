@@ -259,7 +259,7 @@ export function parsePeerUrl(rawUrl, options = {}) {
   if (segments.length === 0) {
     return {
       ok: false,
-      reason: `URL "${redactUrlForReport(input)}" is missing the trailing network name (e.g., http://127.0.0.1:8091/camp_gear_helper).`,
+      reason: `URL "${redactUrlForReport(input)}" is missing the trailing network name (e.g., https://peerpatch-peer.pages.dev/camp_gear_helper).`,
     };
   }
   const networkName = segments[segments.length - 1];
@@ -450,7 +450,7 @@ async function readResponseTextWithLimit(resp, maxBytes) {
 
 export class PeerDiagnosticEngine {
   constructor() {
-    this.targetUrl = "http://127.0.0.1:8091/camp_gear_helper";
+    this.targetUrl = "https://peerpatch-peer.pages.dev/camp_gear_helper";
     this.latestReport = null;
     this.timeline = [];
     this.listeners = new Set();
@@ -1710,7 +1710,7 @@ export class PeerDiagnosticEngine {
       ],
     }, null, 2)}\n`;
 
-    const sampleUrl = "http://127.0.0.1:8091/camp_gear_helper";
+    const sampleUrl = "https://peerpatch-peer.pages.dev/camp_gear_helper";
     const sampleManifestUrl = "https://camp-gear-demo.example/agent-manifest.json";
 
     const report = {
