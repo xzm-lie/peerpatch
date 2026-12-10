@@ -8,6 +8,10 @@
   Access-Control-Allow-Origin: *
 /bridge/agent-manifest.json
   Access-Control-Allow-Origin: *
+/bridge/action-bridge.html
+  Access-Control-Allow-Origin: *
+/bridge/action-bridge
+  Access-Control-Allow-Origin: *
 /agent-mcp.json
   Access-Control-Allow-Origin: *
 /.well-known/*

@@ -594,4 +594,90 @@ describe("PeerPatch Diagnostic Engine", () => {
     assert.equal(report.faultClass, "diagnostic_internal_error");
     assert.equal(report.actionBridgeStatus, "not_checked");
   });
+
+  it("27. extensionless canonical .html fallback verifies Cloudflare-style opaque redirect bridge with redirect: manual", async () => {
+    const engine = new PeerDiagnosticEngine();
+    const seenCalls = [];
+    const origGlobalFetch = globalThis.fetch;
+    globalThis.fetch = async (url, init = {}) => {
+      seenCalls.push({ url: String(url), redirect: init.redirect });
+      if (url === `${baseUrl}/bridge/action-bridge.html`) {
+        return {
+          type: "opaqueredirect",
+          status: 0,
+          ok: false,
+          body: { cancel: async () => {} },
+        };
+      }
+      if (url === `${baseUrl}/bridge/action-bridge`) {
+        return new Response("<!doctype html><html><body>Bridge</body></html>", {
+          status: 200,
+          headers: { "Content-Type": "text/html" },
+        });
+      }
+      return origGlobalFetch(url, init);
+    };
+
+    try {
+      const report = await engine.diagnose(`${baseUrl}/camp_gear_helper`, { allowLoopback: true });
+      assert.equal(report.status, "healthy");
+      assert.equal(report.actionBridgeStatus, "reachable");
+      assert.ok(seenCalls.length >= 4);
+      assert.equal(
+        seenCalls.every((c) => c.redirect === "manual"),
+        true,
+        "All fetches must keep redirect: manual",
+      );
+      assert.ok(seenCalls.some((c) => c.url === `${baseUrl}/bridge/action-bridge`));
+      const bridgeEv = report.evidence.find((e) => e.step === "Verify action bridge");
+      assert.match(bridgeEv?.detail || "", /canonical URL/);
+    } finally {
+      globalThis.fetch = origGlobalFetch;
+    }
+  });
+
+  it("28. opaque redirect on non-.html URL or persistent opaque redirect fails closed with derived_url_blocked", async () => {
+    const engine1 = new PeerDiagnosticEngine();
+    engine1.fetchNoStore = async (url) => {
+      if (url === `${baseUrl}/agent-manifest.json`) {
+        return new Response(routes["/agent-manifest.json"], { status: 200 });
+      }
+      if (url === `${baseUrl}/camp_gear_helper.network.json`) {
+        return {
+          type: "opaqueredirect",
+          status: 0,
+          ok: false,
+          body: { cancel: async () => {} },
+        };
+      }
+      return new Response("", { status: 404 });
+    };
+
+    const nonHtmlBlocked = await engine1.diagnose(`${baseUrl}/camp_gear_helper`, { allowLoopback: true });
+    assert.equal(nonHtmlBlocked.status, "broken");
+    assert.equal(nonHtmlBlocked.faultClass, "derived_url_blocked");
+
+    const engine2 = new PeerDiagnosticEngine();
+    engine2.fetchNoStore = async (url) => {
+      if (url === `${baseUrl}/agent-manifest.json`) {
+        return new Response(routes["/agent-manifest.json"], { status: 200 });
+      }
+      if (url === `${baseUrl}/camp_gear_helper.network.json`) {
+        return new Response(routes["/camp_gear_helper.network.json"], { status: 200 });
+      }
+      if (url === `${baseUrl}/bridge/action-bridge.html` || url === `${baseUrl}/bridge/action-bridge`) {
+        return {
+          type: "opaqueredirect",
+          status: 0,
+          ok: false,
+          body: { cancel: async () => {} },
+        };
+      }
+      return new Response("", { status: 404 });
+    };
+
+    const doubleOpaqueBlocked = await engine2.diagnose(`${baseUrl}/camp_gear_helper`, { allowLoopback: true });
+    assert.equal(doubleOpaqueBlocked.status, "broken");
+    assert.equal(doubleOpaqueBlocked.faultClass, "derived_url_blocked");
+  });
 });

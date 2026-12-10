@@ -690,6 +690,15 @@ export class PeerDiagnosticEngine {
 
               if (resp.type === "opaqueredirect") {
                 try { await resp.body?.cancel(); } catch {}
+                const parsedCurrent = new URL(currentUrl);
+                if (
+                  hop < MAX_REDIRECT_HOPS
+                  && parsedCurrent.pathname.endsWith(".html")
+                  && parsedCurrent.pathname.length > 5
+                ) {
+                  parsedCurrent.pathname = parsedCurrent.pathname.slice(0, -5);
+                  return { redirectTo: parsedCurrent.href };
+                }
                 throw new DiagnosticPolicyError(
                   "derived_url_blocked",
                   `Blocked opaque redirect from ${currentUrl} because browser hides the destination origin.`,
@@ -1560,7 +1569,9 @@ export class PeerDiagnosticEngine {
           });
           if (bRes.resp.ok) {
             bridgeOk = true;
-            bridgeDetail = `HTTP ${bRes.resp.status} action bridge page reachable (postMessage handshake runs on partner call).`;
+            bridgeDetail = bRes.finalUrl && bRes.finalUrl !== bridgePolicy.href
+              ? `HTTP ${bRes.resp.status} (via same-origin canonical URL ${bRes.finalUrl}); action bridge page reachable (postMessage handshake runs on partner call).`
+              : `HTTP ${bRes.resp.status} action bridge page reachable (postMessage handshake runs on partner call).`;
           } else {
             bridgeDetail = `Action bridge returned HTTP ${bRes.resp.status}.`;
           }
