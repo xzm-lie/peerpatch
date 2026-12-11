@@ -8,33 +8,183 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <!-- Static icon sprite. site.js references these symbols with createElementNS + <use>. -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-tent" viewBox="0 0 24 24">
+        <path d="M2.5 20.5h19"/>
+        <path d="M12 3.5 3.8 20.5"/>
+        <path d="M12 3.5l8.2 17"/>
+        <path d="M12 12.5 9.2 20.5"/>
+        <path d="M12 12.5l2.8 8"/>
+        <path d="M12 3.5V2"/>
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12 2.8c.5 2.7 3.6 4.3 3.6 8a3.6 3.6 0 0 1-7.2.2c0-2.3 1.4-3.4 1.9-4.9.6 1.2 1.1 1.8 1.6 2.1.3-1.6.3-3.5.1-5.4z"/>
+        <path d="M5.5 17.5h13"/>
+        <path d="M8 17.5 6.5 21"/>
+        <path d="M16 17.5l1.5 3.5"/>
+      </symbol>
+      <symbol id="i-lantern" viewBox="0 0 24 24">
+        <path d="M9.5 4.6a2.5 2.5 0 0 1 5 0"/>
+        <path d="M8 6.6h8"/>
+        <rect x="8.6" y="6.6" width="6.8" height="11.4" rx="2"/>
+        <path d="M12 10.2v4.2"/>
+        <path d="M7.5 21h9"/>
+        <path d="M10 18v3"/>
+        <path d="M14 18v3"/>
+      </symbol>
+      <symbol id="i-pad" viewBox="0 0 24 24">
+        <rect x="2.8" y="7" width="18.4" height="10" rx="3"/>
+        <path d="M8 7v10"/>
+        <path d="M12 7v10"/>
+        <path d="M16 7v10"/>
+      </symbol>
+      <symbol id="i-pack" viewBox="0 0 24 24">
+        <path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/>
+        <rect x="5" y="7" width="14" height="14" rx="3"/>
+        <path d="M9 13h6"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8"/>
+        <path d="M12 7.2V12l3.2 2"/>
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-6.2-5.7-6.2-11.2a6.2 6.2 0 0 1 12.4 0C18.2 15.3 12 21 12 21z"/>
+        <circle cx="12" cy="9.8" r="2.3"/>
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8"/>
+        <path d="M15.6 8.4 13.6 13.6 8.4 15.6 10.4 10.4z"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4.5 12h15"/>
+        <path d="M13.5 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M4 5.2h16v10.6H9.4L4 19.8z"/>
+        <path d="M8 9.5h8"/>
+        <path d="M8 12.5h5"/>
+      </symbol>
+    </svg>
+
+    <div class="ribbon" role="region" aria-label="Agent-ready discovery">
+      <div class="ribbon-inner">
+        <p class="ribbon-tag"><span class="ribbon-dot" aria-hidden="true"></span>Agent-ready · Open Agentic Web Profile 0.3</p>
+        <code id="peer-origin-url" class="origin-chip" title="Agent network address for this peer">https://peerpatch-peer.pages.dev/camp_gear_helper</code>
+        <nav class="discovery-links" aria-label="Profile 0.3 discovery files">
+          <a href="agent-manifest.json">agent-manifest.json</a>
+          <a href="camp_gear_helper.network.json">camp_gear_helper.network.json</a>
+          <a href="links.json">links.json</a>
+          <a href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>
+          <a href="agent-mcp.json">agent-mcp.json</a>
+        </nav>
+      </div>
+    </div>
+
     <main class="shell">
       <header class="hero">
-        <p class="badge">Open Agentic Web · Profile 0.3 Peer Fixture</p>
-        <h1>Camp Gear Helper</h1>
-        <p class="subtitle">
-          Standalone peer agent site for outdoor workshop gear rentals. Use this origin
-          (<code>http://127.0.0.1:8091/camp_gear_helper</code>) as the target peer in PeerPatch.
-        </p>
+        <div class="hero-copy">
+          <p class="brandmark">
+            <svg class="brandmark-glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="15" class="bm-ring"/>
+              <path d="M4.5 23 12 13l4 5 3.5-4.5L27.5 23z" class="bm-peak"/>
+              <circle cx="21.5" cy="9.5" r="2.4" class="bm-sun"/>
+            </svg>
+            <span>Camp Gear Helper</span>
+          </p>
+          <h1>Trail-tested gear, ready by morning.</h1>
+          <p class="lede">
+            Ultralight shelters, wind-proof stoves, lanterns and insulated pads for outdoor
+            workshops and weekend trips. Check live stock online, then stop by the trailhead desk on your way out.
+          </p>
+          <div id="hero-chips" class="hero-chips"></div>
+          <div class="hero-actions">
+            <a class="cta" href="#assistant">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+              Ask the gear helper
+            </a>
+            <a class="cta ghost" href="#catalog-heading">
+              Browse the rental shelf
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <circle class="ha-sun" cx="930" cy="92" r="46"/>
+          <path class="ha-fog" d="M0 170 L110 120 L190 150 L300 82 L420 140 L520 104 L640 150 L760 88 L880 136 L980 98 L1090 140 L1200 110 L1200 260 L0 260 Z"/>
+          <path class="ha-pine" d="M0 205 L90 160 L170 186 L260 128 L360 182 L470 146 L560 190 L680 134 L790 180 L900 150 L1010 192 L1110 156 L1200 178 L1200 260 L0 260 Z"/>
+          <path class="ha-moss" d="M0 236 L120 206 L240 226 L360 198 L500 230 L640 204 L780 232 L920 208 L1060 228 L1200 210 L1200 260 L0 260 Z"/>
+          <g class="ha-trees">
+            <path d="M118 236 l14 -40 l14 40 z"/>
+            <path d="M146 238 l10 -28 l10 28 z"/>
+            <path d="M1012 232 l13 -38 l13 38 z"/>
+            <path d="M1040 234 l9 -26 l9 26 z"/>
+            <path d="M1068 232 l11 -32 l11 32 z"/>
+          </g>
+        </svg>
       </header>
 
-      <section class="card" aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading">Live Gear Catalog</h2>
-        <div id="catalog-grid" class="grid"></div>
-      </section>
+      <div class="layout">
+        <div class="col-store">
+          <section class="card catalog-card" aria-labelledby="catalog-heading">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">The rental shelf</p>
+                <h2 id="catalog-heading">Live Gear Catalog</h2>
+              </div>
+              <span id="catalog-count" class="section-meta"></span>
+            </div>
+            <div id="catalog-grid" class="grid"></div>
+          </section>
 
-      <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Camp Gear Helper</h2>
-        <p id="assistant-status" role="status">Connecting assistant…</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
-            <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
-          </div>
-          <div data-ns-slot="settings"></div>
+          <section id="pickup-card" class="card pickup-card" aria-labelledby="pickup-heading">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Trailhead desk</p>
+                <h2 id="pickup-heading">Pickup &amp; Hours</h2>
+              </div>
+              <span id="open-status" class="open-status" data-open="unknown"></span>
+            </div>
+            <div id="pickup-details" class="pickup-grid"></div>
+            <ol class="pickup-steps" aria-label="How pickup works">
+              <li><span class="step-n" aria-hidden="true">1</span>Check availability with the gear helper or at the desk</li>
+              <li><span class="step-n" aria-hidden="true">2</span>Quick fit &amp; pack check at the counter</li>
+              <li><span class="step-n" aria-hidden="true">3</span>Return before closing on your last day</li>
+            </ol>
+          </section>
         </div>
-      </section>
+
+        <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+          <div class="assistant-head">
+            <div class="assistant-title">
+              <span class="assistant-glyph" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-compass"/></svg>
+              </span>
+              <div>
+                <h2 id="assistant-heading">Ask Camp Gear Helper</h2>
+                <p class="assistant-sub">Our trail-desk agent reads live catalog pricing, specs and pickup hours.</p>
+              </div>
+            </div>
+            <p id="assistant-status" class="status-line" data-state="connecting" role="status">Connecting assistant…</p>
+          </div>
+          <div class="assistant-body">
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+              </div>
+              <div data-ns-slot="settings"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        <p class="footer-brand">Camp Gear Helper · Harbor District outfitters</p>
+        <p class="footer-dev">Open Agentic Web · Profile 0.3 Peer Fixture — point PeerPatch at this origin's <code>/camp_gear_helper</code> network to diagnose it.</p>
+      </footer>
     </main>
   </body>
 </html>

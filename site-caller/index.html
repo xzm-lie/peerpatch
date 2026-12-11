@@ -3,80 +3,111 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PeerPatch · Cross-Site Agent Diagnostic & Repair Workbench</title>
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#060a14">
+    <title>PeerPatch · Cross-Site Agent Diagnostic &amp; Repair Workbench</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="site.js"></script>
   </head>
   <body>
-    <div class="page">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">Open Agentic Web · Profile 0.3 · Browser-Native SRE Console</p>
-          <h1>PeerPatch</h1>
-          <p class="tagline">
-            Trace real cross-site failures, pinpoint the exact broken field, generate an owner-ready JSON patch, and verify recovery live.
-          </p>
+    <div class="page" data-phase="idle">
+      <header class="commandbar">
+        <div class="brand">
+          <svg class="brand-glyph" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="pp-glyph-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0b1224" stroke="url(#pp-glyph-grad)" stroke-width="1.5"/>
+            <circle cx="10" cy="11" r="3" fill="url(#pp-glyph-grad)"/>
+            <circle cx="22" cy="21" r="3" fill="url(#pp-glyph-grad)"/>
+            <path d="M12.4 13.2 19.6 18.8" stroke="url(#pp-glyph-grad)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.2 2.2"/>
+            <path d="M21 8.5v5M18.5 11h5" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-text">
+            <h1 class="wordmark">PeerPatch</h1>
+            <p class="eyebrow">SRE Console · Open Agentic Web · Profile 0.3</p>
+          </div>
         </div>
-        <div class="header-actions">
-          <button id="sample-replay-btn" class="btn secondary" type="button">
-            Load Sample Replay
-          </button>
-          <button id="export-report-btn" class="btn secondary" type="button" disabled>
-            Export Sanitized Report
-          </button>
-        </div>
-      </header>
 
-      <section class="card target-bar" aria-label="Peer target controls">
-        <label for="peer-url-input" class="field-label">Peer Network URL</label>
-        <div class="input-row">
-          <input
-            id="peer-url-input"
-            type="url"
-            value="https://peerpatch-peer.pages.dev/camp_gear_helper"
-            placeholder="https://peerpatch-peer.pages.dev/camp_gear_helper"
-          >
+        <div class="command target-bar" role="group" aria-label="Peer target controls">
+          <label for="peer-url-input" class="sr-only">Peer Network URL</label>
+          <div class="command-field">
+            <span class="cmd-prefix" aria-hidden="true">peer://</span>
+            <input
+              id="peer-url-input"
+              type="url"
+              spellcheck="false"
+              autocomplete="off"
+              value="https://peerpatch-peer.pages.dev/camp_gear_helper"
+              placeholder="https://peerpatch-peer.pages.dev/camp_gear_helper"
+            >
+          </div>
           <button id="diagnose-btn" class="btn primary" type="button">Diagnose Peer</button>
           <button id="retest-btn" class="btn accent" type="button">Retest Peer</button>
         </div>
-        <p class="helper-note">
-          Probes run directly in your browser (<code>cache: "no-store"</code>). Works even without an LLM key for deterministic inspection &amp; patching; add a BYOK key below to run the live PeerPatch + Camp Gear Helper agent loop.
-        </p>
-      </section>
 
-      <section class="pipeline" aria-label="Recovery pipeline">
-        <div id="stage-connect" class="stage"><span class="step-num">1</span> Connect</div>
-        <div id="stage-diagnose" class="stage"><span class="step-num">2</span> Diagnose</div>
-        <div id="stage-patch" class="stage"><span class="step-num">3</span> Patch</div>
-        <div id="stage-retest" class="stage"><span class="step-num">4</span> Retest &amp; Recover</div>
+        <div class="header-actions">
+          <button id="sample-replay-btn" class="btn ghost" type="button">Load Sample Replay</button>
+          <button id="export-report-btn" class="btn ghost" type="button" disabled>Export Sanitized Report</button>
+        </div>
+      </header>
+
+      <p class="helper-note">
+        <span class="note-lead">Trace a real cross-site failure, pinpoint the broken field, ship an owner-ready JSON patch, verify recovery live.</span>
+        <span class="note-meta">Probes run in your browser with <code>cache: "no-store"</code>. Deterministic inspection &amp; patching need no LLM key; add a BYOK key to run the live agent loop.</span>
+      </p>
+
+      <section class="pipeline trace-rail" aria-label="Recovery pipeline" data-phase="idle">
+        <div class="rail-segs" aria-hidden="true">
+          <span class="rail-seg" data-seg="1" data-state="idle"></span>
+          <span class="rail-seg" data-seg="2" data-state="idle"></span>
+          <span class="rail-seg" data-seg="3" data-state="idle"></span>
+        </div>
+        <div id="stage-connect" class="stage"><span class="step-num">1</span> <span class="stage-label">Connect</span></div>
+        <div id="stage-diagnose" class="stage"><span class="step-num">2</span> <span class="stage-label">Diagnose</span></div>
+        <div id="stage-patch" class="stage"><span class="step-num">3</span> <span class="stage-label">Patch</span></div>
+        <div id="stage-retest" class="stage"><span class="step-num">4</span> <span class="stage-label">Retest &amp; Recover</span></div>
       </section>
 
       <div class="workspace-grid">
         <section class="card panel-diagnostics" aria-labelledby="diag-heading">
           <div class="panel-head">
             <h2 id="diag-heading">Evidence &amp; Patch</h2>
-            <span id="health-pill" class="pill neutral">Not probed yet</span>
+            <div class="panel-head-right">
+              <span class="recovered-stamp">Recovered<span class="mttr" id="mttr-value"></span></span>
+              <span id="health-pill" class="pill neutral">Not probed yet</span>
+            </div>
           </div>
 
-          <div id="summary-box" class="summary-box">
-            Click <strong>Diagnose Peer</strong> to inspect the peer's <code>agent-manifest.json</code>, resolved network file, and internal references.
+          <div id="summary-box" class="summary-box is-empty">
+            <p class="empty-title">No incident loaded</p>
+            <p class="empty-copy">
+              Click <strong>Diagnose Peer</strong> to inspect the peer's <code>agent-manifest.json</code>, resolved network file, and internal references, or press <strong>Load Sample Replay</strong> for a non-live demo fault.
+            </p>
+          </div>
+
+          <div id="patch-section" class="block hidden">
+            <div class="patch-head">
+              <div class="patch-title-group">
+                <h3>Generated Patch</h3>
+                <span id="patch-file-chip" class="patch-file-chip hidden"></span>
+                <span id="patch-diff-stat" class="diff-stat hidden"></span>
+              </div>
+              <div class="patch-buttons">
+                <button id="copy-diff-btn" class="btn small ghost" type="button">Copy Diff</button>
+                <button id="download-patch-btn" class="btn small primary" type="button">Download Patched JSON</button>
+              </div>
+            </div>
+            <p id="patch-meta" class="patch-meta"></p>
+            <pre id="patch-diff" class="code-box diff" data-empty="true"></pre>
           </div>
 
           <div id="evidence-section" class="block hidden">
             <h3>Observed Evidence</h3>
             <ul id="evidence-list" class="evidence-list"></ul>
-          </div>
-
-          <div id="patch-section" class="block hidden">
-            <div class="patch-head">
-              <h3>Generated Patch</h3>
-              <div class="patch-buttons">
-                <button id="copy-diff-btn" class="btn small secondary" type="button">Copy Diff</button>
-                <button id="download-patch-btn" class="btn small primary" type="button">Download Patched JSON</button>
-              </div>
-            </div>
-            <p id="patch-meta" class="patch-meta"></p>
-            <pre id="patch-diff" class="code-box"></pre>
           </div>
 
           <div class="block">
@@ -91,6 +122,13 @@
           <div class="panel-head">
             <h2 id="assistant-heading">PeerPatch Agent Network</h2>
             <span class="pill subtle">2 Agents + Peer Link</span>
+          </div>
+          <div class="topology" aria-label="Agent topology">
+            <span class="topo-node local">patch_advisor</span>
+            <span class="topo-edge" aria-hidden="true">⇄</span>
+            <span class="topo-node local">peerpatch_coordinator</span>
+            <span class="topo-edge consent" aria-hidden="true"><span class="topo-edge-label">consent</span></span>
+            <span class="topo-node peer">camp_gear_helper@peer</span>
           </div>
           <p class="assistant-desc">
             Runs <code>peerpatch_coordinator</code> + <code>patch_advisor</code> locally in your browser and delegates live tasks to <code>https://peerpatch-peer.pages.dev/camp_gear_helper</code> after your consent.
